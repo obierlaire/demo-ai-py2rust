@@ -76,7 +76,7 @@ def run_single_measurement(iteration, project_path, num_iterations):
         # Let stdout/stderr go to terminal for real-time visibility
         print(f"  Starting server with 'make run' in {project_path}...")
         server_process = subprocess.Popen(
-            ["make", "cython"],
+            ["make", "run"],
             cwd=project_path,
             stdout=None,  # Let stdout go to terminal
             stderr=None,  # Let stderr go to terminal

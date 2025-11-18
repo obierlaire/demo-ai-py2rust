@@ -1,0 +1,65 @@
+# Make Run
+== == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+BENCHMARK RESULTS(3 ITERATIONS)
+== == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+ENERGY:
+    Measurements(J): [103, 118, 119]
+    Median:    119 J(0.033 Wh)
+    Mean:      114 J(0.032 Wh)
+    Min-Max:   103 - 120 J
+    Std dev:   7.6 J (6.6 % )
+    Range:     16 J (14.4 % )
+
+TIME:
+    Measurements(s): ['16.09', '16.18', '16.22']
+    Median:    16.18 s
+    Mean:      16.16 s
+    Min-Max:   16.09 - 16.22 s
+
+# Make cython
+== == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+BENCHMARK RESULTS(3 ITERATIONS)
+== == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+ENERGY:
+    Measurements(J): [57, 66, 71]
+    Median:    67 J(0.019 Wh)
+    Mean:      65 J(0.018 Wh)
+    Min-Max:   58 - 72 J
+    Std dev:   5.7 J (8.8 % )
+    Range:     14 J (21.1 % )
+
+TIME:
+    Measurements(s): ['10.87', '10.90', '11.04']
+    Median:    10.90 s
+    Mean:      10.94 s
+    Min-Max:   10.87 - 11.04 s
+
+
+# Rust
+
+== == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+BENCHMARK RESULTS(3 ITERATIONS)
+== == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == == ==
+ENERGY:
+    Measurements(J): [3, 3, 3]
+    Median:    4 J(0.001 Wh)
+    Mean:      4 J(0.001 Wh)
+    Min-Max:   3 - 4 J
+    Std dev:   0.2 J (5.7 % )
+    Range:     0 J (13.8 % )
+
+TIME:
+    Measurements(s): ['3.97', '3.98', '4.01']
+    Median:    3.98 s
+    Mean:      3.99 s
+    Min-Max:   3.97 - 4.01 s
+
+
+# Claude Code cost:
+Total cost:            $0.0080
+Total duration (API):  8s
+Total duration (wall): 2h 21m 36s
+Total code changes:    0 lines added, 0 lines removed
+Usage by model:
+        claude-haiku:  3.5k input, 141 output, 0 cache read, 0 cache write ($0.0042)
+       claude-sonnet:  695 input, 119 output, 0 cache read, 0 cache write ($0.0039)

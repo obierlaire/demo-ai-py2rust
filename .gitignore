@@ -102,3 +102,7 @@ debug/
 
 emissions.csv
 powermetrics_log.txt
+
+project/rust/*.lock
+project/rust/target
+project/rust-*/target
