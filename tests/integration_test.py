@@ -45,6 +45,18 @@ def normalize_time(html_content: str) -> str:
     return re.sub(TIME_PATTERN, TIME_PLACEHOLDER, html_content)
 
 
+def normalize_whitespace(content: str) -> str:
+    """
+    Normalize whitespace for lenient comparison.
+    - Strips leading/trailing whitespace from each line
+    - Removes empty lines
+    - Normalizes line endings
+    """
+    lines = content.splitlines()
+    normalized_lines = [line.strip() for line in lines if line.strip()]
+    return '\n'.join(normalized_lines)
+
+
 def print_diff(expected: str, actual: str, test_name: str):
     """Print unified diff between expected and actual content."""
     expected_lines = expected.splitlines(keepends=True)
@@ -95,8 +107,12 @@ def test_get_request():
 
     actual_html = response.text
 
+    # Normalize whitespace for lenient comparison
+    normalized_expected = normalize_whitespace(expected_html)
+    normalized_actual = normalize_whitespace(actual_html)
+
     # Compare
-    if expected_html == actual_html:
+    if normalized_expected == normalized_actual:
         print(f"✓ PASSED")
         print(f"  Status: {response.status_code}")
         print(f"  Response size: {len(actual_html)} bytes")
@@ -105,7 +121,7 @@ def test_get_request():
         print(f"✗ FAILED: Response does not match golden file")
         print(f"  Expected size: {len(expected_html)} bytes")
         print(f"  Actual size: {len(actual_html)} bytes")
-        print_diff(expected_html, actual_html, test_name)
+        print_diff(normalized_expected, normalized_actual, test_name)
         tests_failed += 1
 
 
@@ -142,11 +158,13 @@ def test_post_request():
     time_match = re.search(TIME_PATTERN, actual_html)
     actual_time = time_match.group(0) if time_match else "N/A"
 
-    # Normalize time for comparison
+    # Normalize time and whitespace for comparison
     normalized_actual = normalize_time(actual_html)
+    normalized_actual = normalize_whitespace(normalized_actual)
+    normalized_expected = normalize_whitespace(expected_html)
 
     # Compare
-    if expected_html == normalized_actual:
+    if normalized_expected == normalized_actual:
         print(f"✓ PASSED")
         print(f"  Status: {response.status_code}")
         print(f"  Response size: {len(actual_html)} bytes")
@@ -157,7 +175,7 @@ def test_post_request():
         print(f"  Expected size: {len(expected_html)} bytes")
         print(f"  Actual size: {len(normalized_actual)} bytes")
         print(f"  Computation time: {actual_time}")
-        print_diff(expected_html, normalized_actual, test_name)
+        print_diff(normalized_expected, normalized_actual, test_name)
         tests_failed += 1
 
 

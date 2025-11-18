@@ -20,6 +20,9 @@
 - Exact same inputs, outputs, side effects, edge cases, error cases
 - Match even quirks and oddities in the original code
 
+**HTML Preservation**
+- Do not change the HTML embedded, the resulting HTML will be strictly compared by `make integration-test`
+
 **API Compatibility**
 - Same routes, HTTP methods, status codes, JSON shape, headers
 - Integration tests run unchanged against Rust server
