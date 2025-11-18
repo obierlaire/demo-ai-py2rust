@@ -1,0 +1,4 @@
+# Integration Test Dependencies
+# Install with: pip install -r tests/requirements.txt
+
+requests>=2.31.0
